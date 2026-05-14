@@ -1,0 +1,23 @@
+# Matriz: codigo, nombre, stock actual, stock minimo requerido
+Inventario = [
+    ["Articulo1", "Teclados", 30, 100],
+    ["Articulo2", "Mouses", 12, 50],
+    ["Articulo3", "Microfonos", 25, 30],
+    ["Articulo4", "Tarjetas graficas", 8, 20],
+    ["Articulo5", "Audifonos", 15, 40]
+]
+
+# Función
+def calcular_pedidos(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# Salida
+print(f"{'Articulo':<20} = {'Cantidad a pedir'}")
+print("=" * 40)
+for articulo in Inventario:
+    codigo, nombre, actual, minimo = articulo
+    cantidad_final = calcular_pedidos(actual, minimo)
+    print(f"{nombre:<20} = {cantidad_final}")
